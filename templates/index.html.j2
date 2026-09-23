@@ -1,0 +1,33 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ site.title }}</title>
+<meta name="robots" content="noindex">
+<link href="{{ site.font_css }}" rel="stylesheet">
+<style>
+:root{--paper:#FAF9F6;--ink:#191917;--mut:#6E6B63;--line:#DEDAD1;--rust:#9C4A21}
+body{margin:0;background:var(--paper);color:var(--ink);font:16px/1.55 "Archivo",system-ui,sans-serif}
+.wrap{max-width:720px;margin:0 auto;padding:64px 24px}
+.kicker{color:var(--rust);font-weight:700;margin:0 0 6px}
+h1{font-size:clamp(36px,6vw,56px);font-weight:800;margin:0 0 8px;letter-spacing:-.02em}
+.tag{color:var(--mut);margin:0 0 36px}
+a.card{display:block;background:#fff;border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:8px;padding:16px 18px;margin:0 0 12px;text-decoration:none;color:inherit}
+a.card b{font-size:20px;display:block}
+a.card span{color:var(--mut);font-size:14.5px}
+footer{color:var(--mut);font-size:13.5px;margin-top:40px}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <p class="kicker">{{ site.title }}</p>
+  <h1>Medical records</h1>
+  <p class="tag">{{ site.tagline }}</p>
+  {% for p in pets %}
+  <a class="card" href="{{ p.slug }}/"><b>{{ p.name }}</b><span>{{ p.breed }} · record updated {{ p.updated }}</span></a>
+  {% endfor %}
+  <footer>{{ site.disclaimer }}</footer>
+</div>
+</body>
+</html>

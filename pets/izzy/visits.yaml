@@ -1,0 +1,276 @@
+# Clinical history — one entry per visit or episode worth recording, oldest
+# first. Fields: date (ISO or range), clinic (short key from sources.yaml or
+# free text), title, notes (list of sentences, as the chart states them),
+# meds (list), source (id from sources.yaml). Omit routine prescription
+# refills and administrative contacts.
+
+- date: 2018-01-27
+  clinic: Nickel City Animal Hospital
+  title: First puppy visit — not eating for two days
+  notes:
+    - 11-week intact female, 21.3 lbs, home from the breeder about a week. Exam normal, active and playing; ate some recovery diet in the room.
+    - Assessment — suspected transition to the new home. Booster vaccines the following week.
+  source: chart-2024-11
+
+- date: 2018-02-02
+  clinic: Nickel City Animal Hospital
+  title: Puppy vaccines and deworming
+  notes:
+    - Rabies (1-year), kennel cough intranasal; Virbantel dewormer given in hospital; Interceptor Plus and NexGard started.
+    - Ear ointment (Animax) for the left ear, 7 days.
+  source: chart-2024-11
+
+- date: "2018-02-16 – 2018-04-12"
+  clinic: Nickel City Animal Hospital
+  title: E. coli urinary tract infection
+  notes:
+    - Feb 16 — straining, bloody urine. Urinalysis showed marked blood, white cells and rod bacteria; Clavamox started. In-house recheck Feb 26 still showed rods; switched to cefpodoxime.
+    - Mar 12 — cystocentesis culture grew Escherichia coli >100,000/mL, sensitive to amoxicillin, Clavamox, cephalosporins, fluoroquinolones and nitrofurantoin; resistant to gentamicin and tetracycline. Cefpodoxime 14 days.
+    - Mar 22 — free-catch urinalysis improving (WBC 15–20/HPF, rare cocci). Apr 11 — cystocentesis urinalysis clean; culture not indicated. Internal-medicine consult was discussed for recurrent infection but held off after the clean result.
+    - Vaccines during this period — DHPP + lepto booster (Mar 1), DHPP + lepto 1-year (Mar 22).
+  meds: [Clavamox 125 mg, Cefpodoxime 100/200 mg]
+  source: chart-2024-11
+
+- date: 2018-06-06
+  clinic: Nickel City Animal Hospital
+  title: Allergic conjunctivitis, both eyes
+  notes:
+    - Red conjunctiva with third eyelid up on the right, about a month of intermittent discharge. Heartworm/tick 4Dx negative. Adult teeth erupting normally.
+    - Plan — saline eye flush nightly, antihistamines as needed.
+  source: chart-2024-11
+
+- date: 2018-07-26
+  clinic: Nickel City Animal Hospital
+  title: Oral viral papillomas
+  notes:
+    - Numerous papillomas on the lips and tongue tip at 8 months; pinched in hospital to prompt regression. Advised to avoid other dogs for two weeks. Spay with gastropexy recommended at 9–12 months.
+  source: chart-2024-11
+
+- date: 2018-10-18
+  clinic: Nickel City Animal Hospital
+  title: Spay, gastropexy, OFA films and microchip
+  notes:
+    - Pre-op labs Oct 5 — ALP 459 H (growing puppy), monocytes mildly high, otherwise normal; SDMA 14. Microchip placed.
+    - Ovariohysterectomy with prophylactic gastropexy under isoflurane; sedated OFA hip and elbow radiographs taken. Bradycardia during the procedure; woke up normally. Meloxicam and trazodone sent home; sutures removed Oct 30.
+  meds: [Meloxicam 7.5 mg, Trazodone 100 mg, Metronidazole 500 mg]
+  source: chart-2024-11
+
+- date: 2018-12-04
+  clinic: Emergency clinic (OPVMC)
+  title: Esophageal foreign body — bone
+  notes:
+    - Treated at the emergency clinic and discharged home; Nickel City follow-up Dec 6 reported eating and stools normal.
+  source: chart-2024-11
+
+- date: 2019-02-06
+  clinic: Nickel City Animal Hospital
+  title: DHPP 3-year vaccine
+  notes:
+    - Lyme series completed Jun 24 / Jul 10, 2019 with a negative 4Dx.
+  source: chart-2024-11
+
+- date: 2019-08-30
+  clinic: Nickel City Animal Hospital
+  title: Ear infection, both ears; pain on opening jaw
+  notes:
+    - Otitis externa both ears treated with BNT otic pack; meloxicam for pain. Recheck Sep 16 — resolved, and the jaw pain resolved with it (attributed to ear pain).
+  meds: [BNT otic (enrofloxacin/ketoconazole/triamcinolone), Meloxicam]
+  source: chart-2024-11
+
+- date: "2019-11-25 – 2019-12-02"
+  clinic: Nickel City Animal Hospital
+  title: Facial swelling over the right eye
+  notes:
+    - Sudden swelling above and around the right eye after a walk; fluorescein stain negative, aspirate bloody only. Differentials listed as insect bite, allergic reaction, foreign body, tumor.
+    - Prednisone taper plus Clavamox; swelling much reduced by Dec 2. A pea-sized hard mass on the ventral abdomen was noted at the same visit.
+  meds: [Prednisone 20 mg, Clavamox]
+  source: chart-2024-11
+
+- date: 2020-01-02
+  clinic: Nickel City Animal Hospital
+  title: Ruptured cyst, ventral midline
+  notes:
+    - Clipped and cleaned; cefpodoxime 7 days, extended Jan 9.
+  meds: [Cefpodoxime 200 mg]
+  source: chart-2024-11
+
+- date: "2020-10-12 – 2020-10-20"
+  clinic: Nickel City Animal Hospital
+  title: Skin lesion, then vomiting/diarrhea and inappetence
+  notes:
+    - Oct 12 — scab lesions between the shoulder blades; reduced appetite for a week.
+    - Oct 15 — vomiting and mucoid, bloody diarrhea after a food change; passing paper towel; mild rash on the ventral abdomen. Cerenia injection, metronidazole, FortiFlora, chlorhexidine wipes.
+    - Senior profile drawn Oct 15 — SDMA 18 H, lipase 562 H, creatine kinase 202 H, hematocrit 60.8 H; 4Dx negative. Follow-up urinalysis Oct 19 normal. Clinic recommended rechecking a pre-op panel in 1–2 months for the kidney value.
+  meds: [Metronidazole 500 mg, FortiFlora, Douxo chlorhexidine pads]
+  source: chart-2024-11
+
+- date: 2021-02-03
+  clinic: Nickel City Animal Hospital
+  title: Annual exam and recheck bloodwork
+  notes:
+    - SDMA back to 10; cholesterol 370 H, chloride 107 L; otherwise normal. Kennel cough vaccine.
+  source: chart-2024-11
+
+- date: "2021-11-09 – 2021-11-29"
+  clinic: Nickel City Animal Hospital
+  title: Emergency visit — reluctance to jump, tremors, back pain
+  notes:
+    - Seen at the emergency clinic the prior weekend for trembling. Nov 9 at Nickel City — pain along T12–L4; neck/back radiographs with eVet read; senior profile with Spec cPL, 4Dx and fecal.
+    - "Radiograph read (Dr. Rendano) — multifocal minimal to moderate lumbar spondylosis L2–L7, mild unilateral sacroiliac osteoarthritis; cervical and thoracic spine, hips, stifles, shoulders and elbows normal; no disc herniation, fracture or aggressive lesion seen. The cause of the shaking and head-down posture was not determined radiographically. Incidental: 8 lumbar and 12 thoracic vertebrae."
+    - Labs Nov 9 — SDMA 16 H, creatinine 1.8 H, Spec cPL 167 (normal), T4 2.4; urinalysis showed a UTI (WBC >100/HPF, marked cocci, struvite crystals). Clavamox 10 days; gabapentin and carprofen for pain.
+    - Recheck Nov 26 — kidney values improved (SDMA 16 H, creatinine 1.6 H), urinalysis clear of bacteria. Clinic advised rechecking renal values in a month and, if not normal, urine protein ratio, renal ultrasound, culture and blood pressure.
+  meds: [Gabapentin 300 mg, Carprofen 100 mg, Clavamox 375 mg]
+  source: chart-2024-11
+
+- date: 2022-02-04
+  clinic: Nickel City Animal Hospital
+  title: Rabies (3-year), kennel cough; Chem 11
+  notes:
+    - SDMA 18 H with normal creatinine; clinic advised a urinalysis and repeat chemistry in 5–6 months.
+  source: chart-2024-11
+
+- date: 2022-09-06
+  clinic: Nickel City Animal Hospital
+  title: Lumps check, lick granuloma, senior profile
+  notes:
+    - "Left-shoulder 15 mm mass aspirated: cytology read as a keratinizing tumor or cyst with granulomatous inflammation — \"almost always benign\"; surgical excision with histopathology suggested if it stayed inflamed."
+    - Lick granuloma on the dorsal right front paw treated with Animax ointment; antihistamine plan for itching.
+    - Senior profile — all within normal limits including SDMA 14, lipase 87, T4 1.9. Reticulocytes mildly high (a repeated finding on IDEXX CBCs since 2021).
+  meds: [Animax ointment]
+  source: chart-2024-11
+
+- date: "2022-11-30 – 2023-01-12"
+  clinic: Nickel City Animal Hospital
+  title: Urinary tract infection
+  notes:
+    - Drinking and urinating more; Dec 2 urinalysis showed WBC 30–50/HPF and marked rod bacteria. Clavamox 10 days; recheck Jan 12, 2023 clear.
+  meds: [Clavamox 375 mg]
+  source: chart-2024-11
+
+- date: 2023-05-12
+  clinic: Nickel City Animal Hospital
+  title: Annual — lepto and kennel cough vaccines
+  notes:
+    - Lyme vaccine deferred to July (given Jul 12, 2023). Interceptor Plus refilled.
+  source: chart-2024-11
+
+- date: 2023-07-07
+  clinic: Nickel City Animal Hospital
+  title: Bloody diarrhea after a suspected chicken bone
+  notes:
+    - Since Jul 4; slightly lethargic. 1 L SubQ fluids, low-fat GI canned diet; fecal (with Giardia and worm antigens) negative. Famotidine advised Jul 12 for stomach gurgling.
+    - Nov 17, 2023 — a further bout of bloody diarrhea handled by phone with metronidazole.
+  meds: [Metronidazole 500 mg, Famotidine 20 mg]
+  source: chart-2024-11
+
+- date: 2024-02-07
+  clinic: Nickel City Animal Hospital
+  title: Limping — front end, right worse than left
+  notes:
+    - On and off for a few months, worse on waking; mild crepitus in both elbows, resented extending the neck. A 3 mm pigmented mass noted on the right lower eyelid.
+    - Assessment — possible elbow pain, possible neck pain. Carprofen and rest for a week; sedated radiographs if no improvement.
+  meds: [Carprofen 100 mg]
+  source: chart-2024-11
+
+- date: "2024-06-19 – 2024-07-12"
+  clinic: Nickel City Animal Hospital
+  title: Emergency visit for goat cheese in plastic; Lyme series restarted
+  notes:
+    - Vomiting induced at the emergency clinic Jun 19 — packaging recovered intact. Lyme vaccine restarted Jun 21 with booster and 4Dx Jul 12 (annual exam).
+  source: chart-2024-11
+
+- date: "2024-08-20 – 2024-10-17"
+  clinic: Nickel City Animal Hospital
+  title: Urinary tract infection
+  notes:
+    - Aug 20 — strong-smelling urine; urinalysis WBC >50/HPF with rod bacteria. Clavamox 10 days. Sep 10 recheck normal ("UTI resolved"); Oct 17 recheck normal, well-concentrated urine (SG 1.047). Clinic suggested adding water to food and a urinary probiotic.
+  meds: [Clavamox 375 mg]
+  source: chart-2024-11
+
+- date: 2024-11-05
+  clinic: Nickel City Animal Hospital
+  title: Limping again; left-thorax cyst drained
+  notes:
+    - Limping for a month, worse after a long walk. A ~30 mm firm round cystic mass on the left thorax was drained; cytology declined pending insurance. Suspected gingival hyperplasia near two teeth.
+    - Pre-op bloodwork and ECG sent out ahead of sedated limb radiographs; joint supplements recommended (Dasuquin, fish oil, Adequan discussed). Carprofen.
+  meds: [Carprofen 100 mg]
+  source: chart-2024-11
+
+- date: 2025-02-10
+  clinic: Nickel City Animal Hospital
+  title: Annual exam; DHPP and rabies (3-year)
+  notes:
+    - Weight 100.7 lbs. (Visit record not on file; date and vaccines from later clinic statements.)
+  source: inv-2025-05-08
+
+- date: 2025-04-24
+  clinic: Nickel City Animal Hospital
+  title: Bloodwork, ECG; joint therapy started
+  notes:
+    - IDEXX Total Health Plus with Spec cPL (see Laboratory) — ALP 240 H, triglyceride 240 H, SDMA 16 H, reticulocytes 115 H; Spec cPL 51. Pre-anesthesia ECG.
+    - Adequan injection course (twice weekly for four weeks), Dasuquin Advanced, carprofen 30 tablets. Weight 102.5 lbs.
+  meds: [Adequan, Dasuquin Advanced, Carprofen 100 mg]
+  source: inv-2025-04-24
+
+- date: 2025-05-08
+  clinic: Nickel City Animal Hospital
+  title: Sedated skeletal survey; eyelid cryoprobe
+  notes:
+    - Recheck exam, pre-anesthetic medication and IV catheter; radiographs of all limbs with radiologist report (see Radiology). CryoProbe treatment of the left upper eyelid. Weight 96.0 lbs.
+  source: inv-2025-05-08
+
+- date: 2025-07-15
+  clinic: Nickel City Animal Hospital
+  title: Annual vaccines and screening
+  notes:
+    - Kennel cough (oral), Lyme and leptospirosis vaccines; heartworm 4Dx Plus (negative unless called) and fecal by centrifuge. Animax ointment dispensed. Weight 95.3 lbs.
+  meds: [Animax ointment]
+  source: inv-2025-07-15
+
+- date: "2025-09-04 – 2025-09-06"
+  clinic: Nickel City Animal Hospital
+  title: Acute pancreatitis
+  notes:
+    - Panoquell-CA1 (fuzapladib) 4 mg/mL, 4.3 mL by injection on each of three consecutive days, with 1 L+ subcutaneous fluids on Sep 4 and Sep 5. A medical condition record was opened Sep 4. Weight 92.0 → 94.7 lbs over the three days.
+  meds: [Panoquell-CA1]
+  source: stmt-2025-09-08
+
+- date: 2025-09-10
+  clinic: York Animal Hospital (York, NY)
+  title: Follow-up problem visit — Dr. Kaye Morgan
+  notes:
+    - Problem evaluation exam, one radiograph, in-house CBC, 17-panel chemistry with electrolytes, cPL, urinalysis and heartworm/Lyme/Ehrlichia/Anaplasma test. Amoxicillin 500 mg (40 capsules) and Albon (sulfadimethoxine) 250 mg dispensed.
+    - Results of the in-house tests and radiograph are not in the documents on file.
+  meds: [Amoxicillin 500 mg, Albon 250 mg]
+  source: york-2025-09-10
+
+- date: 2026-01-05
+  clinic: Nickel City Animal Hospital
+  title: Pre-op exam, ECG and bloodwork
+  notes:
+    - Physical exam, pre-anesthesia ECG (CardioPet) and IDEXX pre-op chemistry/CBC (results appear as the Jan 6, 2026 column in Laboratory). Weight 93.2 lbs.
+  source: inv-2026-01-05
+
+- date: 2026-01-15
+  clinic: Nickel City Animal Hospital
+  title: Small mass removal with biopsy
+  notes:
+    - Under isoflurane anesthesia with surgical IV fluids — small mass removal and biopsy of three sites; hospitalized 1–6 hours. Triple-antibiotic ophthalmic ointment (Neo Poly Bac) dispensed. Nail trim and ear cleaning. Interceptor Plus refilled. Weight 93.5 lbs.
+    - Histopathology result not on file.
+  meds: [Neo Poly Bac ophthalmic ointment, Interceptor Plus]
+  source: inv-2026-01-15
+
+- date: 2026-01-28
+  clinic: Nickel City Animal Hospital
+  title: Suture removal and post-op exam
+  notes:
+    - Dasuquin Advanced refilled. Weight 94.5 lbs.
+  meds: [Dasuquin Advanced]
+  source: inv-2026-01-28
+
+- date: 2026-06-23
+  clinic: Nickel City Animal Hospital
+  title: Annual physical and vaccines
+  notes:
+    - Lyme, leptospirosis and kennel cough (oral) vaccines; heartworm 4Dx Plus (negative unless called); IDEXX Total Health Plus with Spec cPL (see Laboratory). Fecal sample requested — overdue. Weight 95.9 lbs.
+  source: inv-2026-06-23

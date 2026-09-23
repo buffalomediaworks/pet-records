@@ -1,0 +1,6 @@
+# built output is produced by GitHub Actions; keep a local copy out of git
+docs/
+__pycache__/
+*.pyc
+# original clinic documents contain owner contact and billing details — never commit them
+source-records/

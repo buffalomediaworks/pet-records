@@ -1,0 +1,29 @@
+# Timeline strip: one line per event, newest last. `date` is ISO or a range
+# string; `label` is short. Keep it to milestones — detail goes in visits.yaml.
+- {date: 2017-11-11, label: Whelped}
+- {date: 2018-01-27, label: First visit at Nickel City (11 weeks, 21.3 lbs)}
+- {date: "2018-02 – 2018-04", label: "E. coli urinary tract infection; two antibiotic courses, cleared by April"}
+- {date: 2018-07-26, label: Oral viral papillomas}
+- {date: 2018-10-18, label: "Spay + gastropexy; OFA hip/elbow films; microchipped"}
+- {date: 2018-12-04, label: "Esophageal foreign body (bone) — treated at emergency clinic"}
+- {date: 2019-01-25, label: "OFA prelims: hips Excellent, elbows Normal"}
+- {date: 2019-11-25, label: Facial swelling over right eye; prednisone + Clavamox}
+- {date: 2020-10-15, label: "Vomiting/diarrhea episode; labs show SDMA 18, lipase 562"}
+- {date: 2021-11-09, label: "Emergency visit — back pain, tremors; neck/back radiographs; UTI treated"}
+- {date: 2022-02-04, label: Rabies + DHPP (3-year) and kennel cough vaccines}
+- {date: 2022-09-06, label: "Senior profile; left-shoulder cyst cytology (benign); lick granuloma"}
+- {date: 2022-12-02, label: UTI treated}
+- {date: 2023-07-07, label: Bloody diarrhea after suspected chicken bone; SubQ fluids}
+- {date: 2024-02-07, label: Limping — exam, carprofen and rest}
+- {date: 2024-08-20, label: UTI treated; clean recheck Sep 10 and Oct 17}
+- {date: 2024-11-05, label: Left-thorax cyst drained; pre-op labs + ECG for radiographs}
+- {date: 2025-02-10, label: Annual exam; DHPP + rabies (3-year)}
+- {date: 2025-04-24, label: "Bloodwork (IDEXX Total Health + cPL); Adequan course, Dasuquin, carprofen"}
+- {date: 2025-05-08, label: "Skeletal survey — 28 radiographs; cryoprobe, left upper eyelid"}
+- {date: 2025-07-15, label: "Annual vaccines; heartworm + fecal screening"}
+- {date: "2025-09-04 – 2025-09-06", label: Acute pancreatitis treated (Panoquell-CA1 + fluids)}
+- {date: 2025-09-10, label: "Follow-up at York Animal Hospital — exam, radiograph, in-house labs"}
+- {date: 2026-01-05, label: Pre-op exam, ECG and bloodwork}
+- {date: 2026-01-15, label: Small mass removal with 3-site biopsy}
+- {date: 2026-01-28, label: Suture removal; Dasuquin refilled}
+- {date: 2026-06-23, label: "Annual physical; Lyme, lepto, kennel cough; 4Dx; Total Health Plus + Spec cPL"}

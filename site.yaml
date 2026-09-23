@@ -1,0 +1,6 @@
+# Site-wide settings.
+title: Tracking Records of Animals
+tagline: Medical records, kept as records.
+disclaimer: This page is a record for reference, not veterinary advice.
+# Google Fonts is the only external dependency of the generated pages.
+font_css: "https://fonts.googleapis.com/css2?family=Archivo:wght@400;500;600;700;800&display=swap"

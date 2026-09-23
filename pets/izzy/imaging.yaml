@@ -1,0 +1,70 @@
+# Imaging studies. Studies with `images:` (a folder under pets/<slug>/images)
+# render as a film grid with the lightbox; studies without images render as
+# a report-only card. Thumbnails are generated at build time (grayscale,
+# ≤1000 px, JPEG q55, base64-embedded) — originals are never modified.
+
+- id: 2025-05-08-skeletal-survey
+  date: 2025-05-08
+  title: Skeletal survey
+  subtitle: "skeletal survey · May 8, 2025 · eVetDiagnostics case 663549"
+  radiologist: "Dr. Victor Rendano, VMD, MSc, DACVR"
+  read_date: 2025-05-09
+  images: images/2025-05-08-skeletal-survey
+  image_sort: dicom_suffix     # sort by the trailing ".<n>.jpg" number
+  alt_prefix: "skeletal survey, May 8 2025"
+  history_html: >-
+    Presented for chronic intermittent right-forelimb limping tied to activity level,
+    with a "popping" left shoulder on movement. Twenty-eight projections of the
+    forelimbs, pelvis, hind limbs, spine and thorax were reviewed by Dr. Victor
+    Rendano, VMD, MSc, DACVR.
+  impression:
+    - Multiple arthritic changes; the left-shoulder lesion is often the functionally significant one.
+    - Relatively extensive degenerative vertebral changes that can be functionally significant.
+    - No findings highly suspect for macrometastatic cancer in either body cavity.
+    - Increased bronchointerstitial tissue, usually associated with chronic low-grade inflammatory and degenerative processes.
+  comments:
+    - >-
+      No aggressive bone or joint lesion, and nothing that unequivocally mandates immediate
+      surgery. The bicipital-groove ossicles raise concern for bursitis, capsulitis and
+      bicipital tendinopathy; additional projections, arthroscopy or MRI can characterize
+      the shoulder further. MRI is also the tool of choice if the lumbar spondylosis is
+      suspected of causing neuropathy or radiculitis.
+    - >-
+      Small lung nodules were noted; they usually represent granulomas or vessels seen
+      end-on and can be characterized by CT or followed with sequential radiographs. Right
+      forelimb, hips, pelvis and both hocks read as normal; mild arthrosis at the left
+      carpus and mild soft-tissue increase in the right stifle.
+  source: evet-663549
+
+- id: 2021-11-09-neck-back
+  date: 2021-11-09
+  title: Neck and back radiographs
+  subtitle: "neck/back series · Nov 9, 2021 · eVet consult read"
+  radiologist: "eVetDiagnostics consult (Dr. Rendano)"
+  history_html: >-
+    Reluctance to jump, pacing before jumping on the bed, intermittent shaking; pain on
+    palpation along T12–L4. Films are not on file — report as transcribed in the clinic chart.
+  impression:
+    - Multifocal minimal to moderate lumbar vertebral spondylosis (L2 through L7).
+    - Mild unilateral sacroiliac osteoarthritis.
+    - No thoracic, abdominal, proximal thoracic-limb or proximal pelvic-limb lesion detected.
+  comments:
+    - >-
+      The likely cause for the shaking, head-down posture, reluctance to jump and pain
+      along T12 through L4 was not determined by radiography; these problems are not due
+      to a radiographically detectable disc herniation, fracture, luxation, severe
+      osteoarthritis, aggressive bone lesion, mass, effusion, organomegaly or mineral-opaque
+      uroliths. Bloodwork was recommended to assess systemic, metabolic, myositis,
+      intoxication or tick-borne causes, with meningitis/encephalitis testing to consider
+      depending on results. Incidental: 8 lumbar and 12 thoracic vertebrae.
+  source: chart-2024-11
+
+- id: 2018-10-18-ofa
+  date: 2018-10-18
+  title: OFA hip and elbow films
+  subtitle: "sedated OFA views at spay · Oct 18, 2018"
+  history_html: >-
+    Taken under anesthesia at the spay/gastropexy visit and submitted to OFA. Films are not on file.
+  impression:
+    - "OFA preliminary evaluation (Jan 25, 2019): hips Excellent, elbows Normal — per Berner-Garde."
+  source: berner-garde

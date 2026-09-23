@@ -1,0 +1,55 @@
+# "Current watch items" cards, in display order. Keep each to what the source
+# documents state; attribute lab/radiologist language. Retire items by moving
+# them to `retired:` (kept for history, not rendered).
+active:
+  - title: Pancreatitis
+    text: >-
+      Treated for an acute episode Sep 4–6, 2025 (Panoquell-CA1 injections on three
+      consecutive days with subcutaneous fluids). June 2026 labs still show Spec cPL
+      446 µg/L (ref 0–200) and DGGR lipase 427 U/L (ref 0–250), both well above range;
+      lab recommends recheck in 2–3 weeks if no clinical signs. Lipase was also above
+      range once before (562 U/L, Oct 2020, during a vomiting/diarrhea episode).
+
+  - title: Kidney markers — SDMA in the "grey zone"
+    text: >-
+      SDMA has run at or just above the 0–14 µg/dL reference since 2020: 18 (Oct 2020),
+      16 with creatinine 1.8 (Nov 2021, during a UTI), 18 (Feb 2022), 14 (Sep 2022),
+      16 (Apr 2025 and Jan 2026), 14 (Jun 2026). Creatinine has otherwise stayed in
+      range. Clinic has repeatedly recommended periodic rechecks with urinalysis.
+
+  - title: Cholesterol above range
+    text: >-
+      399 mg/dL against a 131–345 reference interval (June 2026). Was 370 H in Feb 2021
+      and in range on every other draw, most recently 330 in April 2025.
+
+  - title: Left shoulder — bicipital groove mineralization
+    text: >-
+      May 2025 imaging: calcific material at the greater tubercle; radiologist flags
+      possible ossicles with associated bursitis and bicipital tendinopathy. Often the
+      most functionally significant lesion. Intermittent forelimb limping documented
+      since Feb 2024; Adequan course and Dasuquin started Apr 2025.
+
+  - title: Lumbar spondylosis
+    text: >-
+      First seen Nov 2021 (L2–L7, minimal to moderate) with mild unilateral sacroiliac
+      osteoarthritis. May 2025 imaging: extensive degenerative vertebral changes with
+      lateral spondyles that can encroach on nerve rootlets; MRI suggested if neuropathy
+      is suspected.
+
+  - title: Jan 2026 mass removal — pathology not on file
+    text: >-
+      A small mass was removed under anesthesia on Jan 15, 2026 with biopsy of three
+      sites; sutures out Jan 28. The histopathology result has not been received for
+      this record. Prior masses: keratinizing cyst on the left shoulder (cytology Sep
+      2022, read as almost always benign), a ~30 mm cyst on the left thorax drained Nov
+      2024, a 3 mm pigmented mass on the right lower eyelid noted Feb 2024, and a left
+      upper-eyelid lesion treated by cryoprobe May 2025. Triple-antibiotic eye ointment
+      was dispensed with the Jan 2026 procedure.
+
+  - title: Recurrent urinary tract infections (history)
+    text: >-
+      E. coli UTI as a puppy (Feb–Apr 2018, two antibiotic courses); bacterial UTIs
+      again Nov 2021, Dec 2022 and Aug 2024, each cleared on Clavamox with a clean
+      recheck. Last urinalysis on file (Oct 17, 2024) was normal.
+
+retired: []

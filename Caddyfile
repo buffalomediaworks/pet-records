@@ -1,0 +1,30 @@
+{
+	auto_https off
+	admin off
+}
+
+:{$PORT} {
+	root * /srv
+	encode zstd gzip
+	file_server
+
+	# /izzy -> /izzy/ so relative links inside the page resolve.
+	@dir {
+		path_regexp dir ^/([^./]+)$
+		file {path}/index.html
+	}
+	redir @dir /{re.dir.1}/ 308
+
+	header {
+		# The record is public but not for search engines (the pages also carry noindex).
+		X-Robots-Tag "noindex"
+		X-Content-Type-Options "nosniff"
+		Referrer-Policy "no-referrer"
+		# Pages change only on deploy; let browsers cache for an hour.
+		Cache-Control "public, max-age=3600"
+	}
+
+	handle_errors {
+		respond "{err.status_code} {err.status_text}"
+	}
+}

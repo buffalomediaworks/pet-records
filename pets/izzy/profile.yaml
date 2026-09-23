@@ -1,0 +1,44 @@
+# Identity and static facts. Public page — no owner contact details, account
+# numbers, or microchip number here (see README "What stays off the page").
+slug: izzy
+name: Izzy Komanecky
+registered_name: "Sommerfeld’s Prospect Thrice"
+akc: WS59625004
+species: Canine
+breed: Bernese Mountain Dog
+color: Tricolor
+sex: Female, spayed
+spayed: 2018-10-18
+whelped: 2017-11-11
+patient_id: "9518"
+clinic:
+  name: Nickel City Animal Hospital
+  city: Buffalo NY
+  url: https://nickelcityvets.com/
+  attending:
+    - Alissa Pletscher, DVM
+    - Christina Parsnick, DVM
+berner_garde:
+  id: "154747"
+  url: https://bernergarde.org/DB/Dog_Detail?DogID=154747
+portrait:
+  file: images/portrait.jpg
+  alt: Izzy, a Bernese Mountain Dog, lying in snow
+  caption_html: Photo from her <a href="https://bernergarde.org/DB/Dog_Detail?DogID=154747" target="_blank" rel="noopener">Berner-Garde profile</a>
+
+pedigree:
+  sire: {name: Berntiers Churchill, years: "2012–2020", url: "https://bernergarde.org/DB/Dog_Detail?DogID=88971"}
+  dam: {name: "CH Sommerfeld’s Marabou", years: "2015–2021", url: "https://bernergarde.org/DB/Dog_Detail?DogID=132520"}
+  litter_coi: "4.2"
+screening:
+  title: Orthopedic screening (OFA, Jan 25, 2019)
+  lines:
+    - "Hips: <b>Excellent</b> (prelim)"
+    - "Elbows: <b>Normal</b> (prelim)"
+    - Scissor bite, dark brown eyes, normal coat and tail per Berner-Garde.
+  note: Films taken under sedation at the Oct 18, 2018 spay/gastropexy visit.
+
+# Structural / surgical history worth surfacing in the banner area.
+notes:
+  - Prophylactic gastropexy performed at spay (Oct 18, 2018); bradycardia noted under anesthesia, recovered normally.
+  - Spinal anatomy per Nov 2021 radiographs — 8 lumbar and 12 thoracic vertebrae (incidental).

@@ -1,0 +1,69 @@
+# Source documents. `id` is referenced from visits/labs/imaging. `file` is
+# the canonical copy under source-records/<slug>/ (not published). `cite`
+# is how it appears in the page footer. Set `cite: null` to keep a source
+# out of the footer (e.g. duplicates you keep for the audit trail).
+- id: idexx-2026-06-24
+  file: 2026-06-24_idexx-total-health-plus-cpl.pdf
+  received: batch 1
+  cite: "IDEXX VetConnect PLUS results (Jun 24, 2026, lab ID 2116843425) with Jan 6, 2026 and Apr 25, 2025 priors"
+- id: evet-663549
+  file: 2025-05-09_evet-case-663549-skeletal-survey.pdf
+  received: batch 1
+  cite: "eVetDiagnostics case 663549 (read May 9, 2025)"
+  note: "IzzyRadReport 25-05-08.pdf in the All Records folder is the same report."
+- id: evet-663549-images
+  file: 2025-05-08_skeletal-survey-images.zip
+  received: batch 1
+  cite: null
+- id: berner-garde
+  file: null
+  received: batch 2 (fetched from bernergarde.org, DogID 154747)
+  cite: "her <a href=\"https://bernergarde.org/DB/Dog_Detail?DogID=154747\" target=\"_blank\" rel=\"noopener\">Berner-Garde profile</a> (BG#154747)"
+- id: stmt-2025-09-08
+  file: 2025-09-08_nickel-city-statement-pancreatitis.pdf
+  received: batch 3
+  cite: "Nickel City Animal Hospital statement (Sep 8, 2025)"
+- id: chart-2024-11
+  file: 2024-11-05_nickel-city-patient-chart-2018-2024.pdf
+  received: batch 4
+  cite: "the Nickel City Animal Hospital patient chart printed Nov 5, 2024 (visits, labs and urinalyses Jan 2018 – Nov 2024)"
+- id: inv-2024-10-17
+  file: 2024-10-17_nickel-city-urinalysis.pdf
+  received: batch 4
+  cite: null
+- id: inv-2024-11-05
+  file: 2024-11-05_nickel-city-cyst-drain-preop.pdf
+  received: batch 4
+  cite: null
+- id: inv-2025-04-24
+  file: 2025-04-24_nickel-city-bloodwork-adequan.pdf
+  received: batch 4
+  cite: "Nickel City visit statements (Apr 24, May 8 and Jul 15, 2025; Jan 5, Jan 15, Jan 28 and Jun 23, 2026)"
+- id: inv-2025-05-08
+  file: 2025-05-08_nickel-city-skeletal-survey-cryoprobe.pdf
+  received: batch 4
+  cite: null
+- id: inv-2025-07-15
+  file: 2025-07-15_nickel-city-annual-vaccines.pdf
+  received: batch 4
+  cite: null
+- id: york-2025-09-10
+  file: 2025-09-10_york-animal-hospital-visit.pdf
+  received: batch 4
+  cite: "a York Animal Hospital invoice (Sep 10, 2025)"
+- id: inv-2026-01-05
+  file: 2026-01-05_nickel-city-preop-exam-ecg.pdf
+  received: batch 4
+  cite: null
+- id: inv-2026-01-15
+  file: 2026-01-15_nickel-city-mass-removal-biopsy.pdf
+  received: batch 4
+  cite: null
+- id: inv-2026-01-28
+  file: 2026-01-28_nickel-city-suture-removal.pdf
+  received: batch 4
+  cite: null
+- id: inv-2026-06-23
+  file: 2026-06-23_nickel-city-annual-physical.pdf
+  received: batch 4
+  cite: null

@@ -1,0 +1,176 @@
+# Laboratory results.
+#
+# analytes: the catalog, in display order. `ref` is the reference interval
+#   used for the range bar and the Reference column (IDEXX, as printed on the
+#   Jun 2026 report). Older reports used slightly different CBC intervals; the
+#   H/L flags stored with each value are the lab's own flags from that report,
+#   so priors are shown as the source flagged them.
+# draws: one entry per blood draw. `values` maps analyte key -> "value" or
+#   "value H" / "value L" (lab flag). Missing keys render as "—".
+# display: which draw is the Result column and which are shown as priors.
+#   To add a new draw: append it to `draws`, then move `current` and
+#   `priors` along. Everything else updates itself.
+# trend: analytes charted across every draw in the "Trends" table.
+
+display:
+  current: 2026-06-23
+  priors: [2026-01-06, 2025-04-25]
+  current_title: "IDEXX Total Health™ Plus with Spec cPL"
+
+trend: [SDMA, CREA, BUN, ALP, ALT, CHOL, TRIG, LIPASE, CPL, T4, HCT, PLT, RETIC]
+
+notes:
+  - {key: cpl, title: "Lab note on Spec cPL", text: "serum Spec cPL is significantly increased, which occurs with pancreatic inflammation. Without clinical signs, the lab advises close monitoring and a recheck in 2–3 weeks; with signs, treat and investigate concurrent disease (gastroenteritis, foreign body), using Spec cPL to track response.", after: chemistry}
+  - {key: kidney, title: "Lab note on kidneys", text: "SDMA and creatinine are within the reference interval, so impaired glomerular filtration is unlikely; a complete urinalysis is the recommended next step. SDMA was mildly elevated (16 µg/dL) in both prior draws.", after: chemistry}
+  - {key: t4, title: "Lab note on T4", text: "with no clinical signs and an in-range result, Izzy is likely euthyroid. Free T4 plus canine TSH can be added if hypothyroidism needs further assessment.", after: endocrinology}
+
+analytes:
+  # ---- hematology ----
+  - {key: RBC,    name: RBC,                     section: hematology, unit: "M/µL", ref: [5.84, 8.95]}
+  - {key: HCT,    name: Hematocrit,              section: hematology, unit: "%",    ref: [41.0, 60.0]}
+  - {key: HGB,    name: Hemoglobin,              section: hematology, unit: "g/dL", ref: [14.6, 21.7]}
+  - {key: MCV,    name: MCV,                     section: hematology, unit: "fL",   ref: [62, 76]}
+  - {key: MCH,    name: MCH,                     section: hematology, unit: "pg",   ref: [22.1, 26.7]}
+  - {key: MCHC,   name: MCHC,                    section: hematology, unit: "g/dL", ref: [32.3, 38.0]}
+  - {key: RDW,    name: RDW,                     section: hematology, unit: "%",    ref: [10.0, 19.0]}
+  - {key: RETICP, name: "% Reticulocytes",       section: hematology, unit: "%"}
+  - {key: RETIC,  name: Reticulocytes,           section: hematology, unit: "K/µL", ref: [21, 140]}
+  - {key: RETHGB, name: Reticulocyte hemoglobin, section: hematology, unit: "pg",   ref: [23.8, 28.3]}
+  - {key: WBC,    name: WBC,                     section: hematology, unit: "K/µL", ref: [5.8, 16.2]}
+  - {key: NEUTP,  name: "% Neutrophils",         section: hematology, unit: "%"}
+  - {key: LYMPHP, name: "% Lymphocytes",         section: hematology, unit: "%"}
+  - {key: MONOP,  name: "% Monocytes",           section: hematology, unit: "%"}
+  - {key: EOSP,   name: "% Eosinophils",         section: hematology, unit: "%"}
+  - {key: BASOP,  name: "% Basophils",           section: hematology, unit: "%"}
+  - {key: NEUT,   name: Neutrophils,             section: hematology, unit: "K/µL", ref: [3.004, 9.741]}
+  - {key: LYMPH,  name: Lymphocytes,             section: hematology, unit: "K/µL", ref: [0.98, 4.2]}
+  - {key: MONO,   name: Monocytes,               section: hematology, unit: "K/µL", ref: [0.145, 0.736]}
+  - {key: EOS,    name: Eosinophils,             section: hematology, unit: "K/µL", ref: [0.141, 1.927]}
+  - {key: BASO,   name: Basophils,               section: hematology, unit: "K/µL", ref: [0, 0.1]}
+  - {key: PLT,    name: Platelets,               section: hematology, unit: "K/µL", ref: [120, 412]}
+  # ---- chemistry ----
+  - {key: GLU,    name: Glucose,                 section: chemistry, unit: "mg/dL",  ref: [63, 114]}
+  - {key: SDMA,   name: IDEXX SDMA,              section: chemistry, unit: "µg/dL",  ref: [0, 14]}
+  - {key: CREA,   name: Creatinine,              section: chemistry, unit: "mg/dL",  ref: [0.5, 1.5]}
+  - {key: BUN,    name: BUN,                     section: chemistry, unit: "mg/dL",  ref: [9, 31]}
+  - {key: BUNCR,  name: "BUN : creatinine ratio", section: chemistry, unit: ""}
+  - {key: PHOS,   name: Phosphorus,              section: chemistry, unit: "mg/dL",  ref: [2.5, 6.1]}
+  - {key: CA,     name: Calcium,                 section: chemistry, unit: "mg/dL",  ref: [8.4, 11.8]}
+  - {key: NA,     name: Sodium,                  section: chemistry, unit: "mmol/L", ref: [142, 152]}
+  - {key: K,      name: Potassium,               section: chemistry, unit: "mmol/L", ref: [4.0, 5.4]}
+  - {key: NAK,    name: "Na : K ratio",          section: chemistry, unit: "",       ref: [28, 37]}
+  - {key: CL,     name: Chloride,                section: chemistry, unit: "mmol/L", ref: [108, 119]}
+  - {key: TCO2,   name: TCO2 (bicarbonate),      section: chemistry, unit: "mmol/L", ref: [13, 27]}
+  - {key: AG,     name: Anion gap,               section: chemistry, unit: "mmol/L", ref: [11, 26]}
+  - {key: TP,     name: Total protein,           section: chemistry, unit: "g/dL",   ref: [5.5, 7.5]}
+  - {key: ALB,    name: Albumin,                 section: chemistry, unit: "g/dL",   ref: [2.7, 3.9]}
+  - {key: GLOB,   name: Globulin,                section: chemistry, unit: "g/dL",   ref: [2.4, 4.0]}
+  - {key: AGR,    name: "Albumin : globulin ratio", section: chemistry, unit: "",    ref: [0.7, 1.5]}
+  - {key: ALT,    name: ALT,                     section: chemistry, unit: "U/L",    ref: [18, 121]}
+  - {key: AST,    name: AST,                     section: chemistry, unit: "U/L",    ref: [16, 55]}
+  - {key: ALP,    name: ALP,                     section: chemistry, unit: "U/L",    ref: [5, 160]}
+  - {key: GGT,    name: GGT,                     section: chemistry, unit: "U/L",    ref: [0, 13]}
+  - {key: TBIL,   name: "Bilirubin, total",      section: chemistry, unit: "mg/dL",  ref: [0.0, 0.3]}
+  - {key: UBIL,   name: "Bilirubin, unconjugated", section: chemistry, unit: "mg/dL", ref: [0.0, 0.2]}
+  - {key: CBIL,   name: "Bilirubin, conjugated", section: chemistry, unit: "mg/dL",  ref: [0.0, 0.1]}
+  - {key: CHOL,   name: Cholesterol,             section: chemistry, unit: "mg/dL",  ref: [131, 345]}
+  - {key: TRIG,   name: Triglyceride,            section: chemistry, unit: "mg/dL",  ref: [20, 150]}
+  - {key: AMYL,   name: Amylase,                 section: chemistry, unit: "U/L",    ref: [337, 1469]}
+  - {key: LIPASE, name: Lipase (DGGR),           section: chemistry, unit: "U/L",    ref: [0, 250]}
+  - {key: CK,     name: Creatine kinase,         section: chemistry, unit: "U/L",    ref: [10, 200]}
+  - {key: HEMI,   name: Hemolysis index,         section: chemistry, unit: ""}
+  - {key: LIPI,   name: Lipemia index,           section: chemistry, unit: ""}
+  - {key: CPL,    name: Spec cPL,                section: chemistry, unit: "µg/L",   ref: [0, 200]}
+  # ---- endocrinology ----
+  - {key: T4,     name: Total T4,                section: endocrinology, unit: "µg/dL", ref: [1.0, 4.0]}
+
+draws:
+  - date: 2018-10-05
+    panel: "IDEXX pre-op Chem 10 with SDMA + CBC"
+    source: chart-2024-11
+    values: {GLU: 102, SDMA: 14, CREA: 1.2, BUN: 26, BUNCR: 21.7, TP: 6.1, ALB: 3.2, GLOB: 2.9, AGR: 1.1, ALT: 36, ALP: "459 H",
+             WBC: 13.8, RBC: 7.32, HGB: 18.0, HCT: 52.1, MCV: 71, MCH: 24.6, MCHC: 34.5, RETICP: 1.3, RETIC: 95, RETHGB: 27.5,
+             NEUTP: 56.0, LYMPHP: 29.3, MONOP: 9.5, EOSP: 4.9, BASOP: 0.3, PLT: 332,
+             NEUT: 7.728, LYMPH: 4.043, MONO: "1.311 H", EOS: 0.676, BASO: 0.041}
+
+  - date: 2020-10-15
+    panel: "IDEXX Senior Profile Plus (Chem 27 + CBC + T4)"
+    source: chart-2024-11
+    values: {GLU: 98, SDMA: "18 H", CREA: 1.5, BUN: 29, BUNCR: 19.3, PHOS: 5.3, CA: 10.3, NA: 147, K: 4.8, CL: 110, NAK: 31, TCO2: 20, AG: 22,
+             TP: 6.5, ALB: 3.5, GLOB: 3.0, AGR: 1.2, ALT: 52, AST: 27, ALP: 60, GGT: 5, TBIL: 0.2, UBIL: 0.1, CBIL: "<0.1",
+             CHOL: 273, AMYL: 960, LIPASE: "562 H", CK: "202 H", HEMI: "1+", LIPI: "N", T4: 1.8,
+             WBC: 8.6, RBC: 7.93, HGB: 20.5, HCT: "60.8 H", MCV: "77 H", MCH: 25.9, MCHC: 33.7, RETICP: 1.3, RETIC: 103, RETHGB: 28.5,
+             NEUTP: 65.2, LYMPHP: 25.7, MONOP: 5.8, EOSP: 3.1, BASOP: 0.2, PLT: 213,
+             NEUT: 5.607, LYMPH: 2.210, MONO: 0.499, EOS: 0.267, BASO: 0.017}
+
+  - date: 2021-02-03
+    panel: "IDEXX Superchem recheck (Chem 27 + CBC)"
+    source: chart-2024-11
+    values: {GLU: 95, SDMA: 10, CREA: 1.4, BUN: 22, BUNCR: 15.7, PHOS: 4.0, CA: 10.7, NA: 143, K: 4.7, CL: "107 L", NAK: 30, TCO2: 22, AG: 19,
+             TP: 7.0, ALB: 3.8, GLOB: 3.2, AGR: 1.2, ALT: 34, AST: 23, ALP: 113, GGT: 4, TBIL: 0.1, UBIL: 0.0, CBIL: 0.1,
+             CHOL: "370 H", AMYL: 709, LIPASE: 96, CK: 84, HEMI: "1+", LIPI: "1+",
+             WBC: 9.6, RBC: 7.59, HGB: 19.8, HCT: 55.0, MCV: 72, MCH: 26.1, MCHC: 36.0, RETICP: 1.6, RETIC: "121 H", RETHGB: 27.9,
+             NEUTP: 60.7, LYMPHP: 26.8, MONOP: 6.9, EOSP: 5.5, BASOP: 0.1, PLT: 256,
+             NEUT: 5.827, LYMPH: 2.573, MONO: 0.662, EOS: 0.528, BASO: 0.010}
+
+  - date: 2021-11-09
+    panel: "IDEXX Senior Profile Plus + Spec cPL"
+    source: chart-2024-11
+    values: {GLU: 106, SDMA: "16 H", CREA: "1.8 H", BUN: 26, BUNCR: 14.4, PHOS: 3.2, CA: 10.7, NA: 147, K: 4.4, CL: 113, NAK: 33, TCO2: 20, AG: 18,
+             TP: 6.6, ALB: 3.6, GLOB: 3.0, AGR: 1.2, ALT: 39, AST: 16, ALP: 91, GGT: 5, TBIL: 0.2, UBIL: 0.1, CBIL: "<0.1",
+             CHOL: 337, AMYL: 628, LIPASE: 216, CK: 59, HEMI: "N", LIPI: "N", CPL: 167, T4: 2.4,
+             WBC: 7.8, RBC: 7.64, HGB: 19.4, HCT: 56.2, MCV: 74, MCH: 25.4, MCHC: 34.5, RETICP: 1.6, RETIC: "122 H", RETHGB: 27.8,
+             NEUTP: 65.8, LYMPHP: 21.3, MONOP: 7.1, EOSP: 5.7, BASOP: 0.1, PLT: 210,
+             NEUT: 5.132, LYMPH: 1.661, MONO: 0.554, EOS: 0.445, BASO: 0.008}
+
+  - date: 2021-11-26
+    panel: "IDEXX Superchem recheck (Chem 27 + CBC)"
+    source: chart-2024-11
+    values: {GLU: 89, SDMA: "16 H", CREA: "1.6 H", BUN: 24, BUNCR: 15.0, PHOS: 4.3, CA: 10.7, NA: 147, K: 4.3, CL: 109, NAK: 34, TCO2: 24, AG: 18,
+             TP: 6.9, ALB: 3.7, GLOB: 3.2, AGR: 1.2, ALT: 30, AST: 16, ALP: 69, GGT: 5, TBIL: 0.2, UBIL: 0.1, CBIL: "<0.1",
+             CHOL: 335, AMYL: 658, LIPASE: 86, CK: 53, HEMI: "N", LIPI: "N",
+             WBC: 10.6, RBC: 7.64, HGB: 19.1, HCT: 52.9, MCV: 69, MCH: 25.0, MCHC: 36.1, RETICP: 1.7, RETIC: "130 H", RETHGB: 26.6,
+             NEUTP: 66.2, LYMPHP: 19.3, MONOP: 7.9, EOSP: 6.1, BASOP: 0.5, PLT: 192,
+             NEUT: 7.017, LYMPH: 2.046, MONO: 0.837, EOS: 0.647, BASO: 0.053}
+
+  - date: 2022-02-04
+    panel: "IDEXX Chem 11 with SDMA"
+    source: chart-2024-11
+    values: {GLU: 98, SDMA: "18 H", CREA: 1.4, BUN: 20, BUNCR: 14.3, TP: 6.9, ALB: 3.7, GLOB: 3.2, AGR: 1.2, ALT: 31, ALP: 101, TBIL: 0.2, HEMI: "N", LIPI: "N"}
+
+  - date: 2022-09-06
+    panel: "IDEXX Senior Profile Select (Chem 27 + CBC + T4)"
+    source: chart-2024-11
+    values: {GLU: 96, SDMA: 14, CREA: 1.5, BUN: 27, BUNCR: 18.0, PHOS: 3.5, CA: 11.0, NA: 146, K: 4.6, CL: 111, NAK: 32, TCO2: 24, AG: 16,
+             TP: 6.9, ALB: 3.7, GLOB: 3.2, AGR: 1.2, ALT: 29, AST: 21, ALP: 106, GGT: 5, TBIL: 0.2, UBIL: 0.1, CBIL: "<0.1",
+             CHOL: 300, AMYL: 587, LIPASE: 87, CK: 108, HEMI: "N", LIPI: "N", T4: 1.9,
+             WBC: 7.6, RBC: 7.35, HGB: 18.3, HCT: 56.0, MCV: 76, MCH: 24.9, MCHC: 32.7, RETICP: 1.7, RETIC: "125 H", RETHGB: 25.5,
+             NEUTP: 65.3, LYMPHP: 19.4, MONOP: 8.8, EOSP: 6.2, BASOP: 0.3, PLT: 204,
+             NEUT: 4.963, LYMPH: 1.474, MONO: 0.669, EOS: 0.471, BASO: 0.023}
+
+  - date: 2025-04-25
+    panel: "IDEXX Total Health Plus with Spec cPL"
+    source: idexx-2026-06-24
+    note: "drawn at the Apr 24, 2025 visit; reported Apr 25"
+    values: {RBC: 7.16, HCT: 50.5, HGB: 18.4, MCV: 71, MCH: 25.7, MCHC: 36.4, RETICP: 1.6, RETIC: "115 H", RETHGB: 26.6, WBC: 8.0,
+             NEUTP: 57.7, LYMPHP: 28.4, MONOP: 5.7, EOSP: 7.8, BASOP: 0.4, NEUT: 4.616, LYMPH: 2.272, MONO: 0.456, EOS: 0.624, BASO: 0.032, PLT: 209,
+             GLU: 76, SDMA: "16 H", CREA: 1.4, BUN: 22, BUNCR: 15.7, PHOS: 5.3, CA: 10.4, NA: 147, K: 5.0, NAK: 29, CL: 110, TCO2: 21, AG: 21,
+             TP: 6.7, ALB: 3.6, GLOB: 3.1, AGR: 1.2, ALT: 59, AST: 22, ALP: "240 H", GGT: 4, TBIL: 0.2, UBIL: 0.1, CBIL: "< 0.1",
+             CHOL: 330, TRIG: "240 H", AMYL: 654, LIPASE: 102, CK: 50, HEMI: "N", LIPI: "1+", CPL: 51, T4: 1.7}
+
+  - date: 2026-01-06
+    panel: "IDEXX pre-op chemistry + CBC"
+    source: idexx-2026-06-24
+    note: "drawn at the Jan 5, 2026 pre-op visit; reported Jan 6"
+    values: {RBC: 6.81, HCT: 47.9, HGB: 17.2, MCV: 70, MCH: 25.3, MCHC: 35.9, RDW: 12.2, RETICP: 1.8, RETIC: 123, RETHGB: 26.9, WBC: 7.3,
+             NEUTP: 63.6, LYMPHP: 22.6, MONOP: 7.3, EOSP: 6.5, BASOP: 0.0, NEUT: 4.643, LYMPH: 1.65, MONO: 0.533, EOS: 0.475, BASO: 0, PLT: 367,
+             GLU: 111, SDMA: "16 H", CREA: 1.2, BUN: 19, BUNCR: 15.8, TP: 6.4, ALB: 3.5, GLOB: 2.9, AGR: 1.2, ALT: 45, ALP: 104}
+
+  - date: 2026-06-23
+    panel: "IDEXX Total Health Plus with Spec cPL"
+    source: idexx-2026-06-24
+    values: {RBC: 6.87, HCT: 50.0, HGB: 17.2, MCV: 73, MCH: 25.0, MCHC: 34.4, RDW: 12.8, RETICP: 1.3, RETIC: 89, RETHGB: 25.9, WBC: 7.1,
+             NEUTP: 68.3, LYMPHP: 18.9, MONOP: 6.4, EOSP: 6.4, BASOP: 0.0, NEUT: 4.849, LYMPH: 1.342, MONO: 0.454, EOS: 0.454, BASO: 0, PLT: 360,
+             GLU: 93, SDMA: 14, CREA: 1.3, BUN: 21, BUNCR: 16.2, PHOS: 4.5, CA: 10.6, NA: 146, K: 4.8, NAK: 30, CL: 108, TCO2: 24, AG: 19,
+             TP: 6.8, ALB: 3.5, GLOB: 3.3, AGR: 1.1, ALT: 39, AST: 20, ALP: 115, GGT: 5, TBIL: 0.2, UBIL: 0.1, CBIL: "<0.1",
+             CHOL: "399 H", TRIG: 139, AMYL: 720, LIPASE: "427 H", CK: 75, HEMI: "N", LIPI: "N", CPL: "446 H", T4: 1.6}

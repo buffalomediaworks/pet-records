@@ -1,0 +1,391 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{ pet.name }} — Medical Record</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="{{ site.font_css }}" rel="stylesheet">
+<style>
+:root{
+  --paper:#FAF9F6; --ink:#191917; --mut:#6E6B63; --line:#DEDAD1;
+  --rust:#9C4A21; --abn:#B3372B; --band:#E8E4DA;
+  --film-bg:#0F1013; --film-ink:#E7E7E4; --film-mut:#8B8D93; --film-line:#26282E;
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth}
+body{margin:0;background:var(--paper);color:var(--ink);
+  font:16px/1.55 "Archivo",system-ui,sans-serif;-webkit-font-smoothing:antialiased}
+.wrap{max-width:980px;margin:0 auto;padding:0 24px}
+a{color:inherit}
+
+/* banner */
+header.chart{border-bottom:3px solid var(--ink);padding:56px 0 28px}
+.kicker{color:var(--rust);font-weight:700;letter-spacing:.02em;margin:0 0 6px}
+.kicker a{text-decoration:none}
+h1{font-size:clamp(40px,7vw,74px);line-height:.98;font-weight:800;margin:0 0 22px;letter-spacing:-.02em}
+.iddg{display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:0;border:1px solid var(--line);border-radius:8px;overflow:hidden;background:#fff}
+.iddg>div{padding:12px 14px;border-right:1px solid var(--line)}
+.iddg>div:last-child{border-right:0}
+.iddg dt{font-size:12.5px;color:var(--mut);margin:0 0 2px}
+.iddg dd{margin:0;font-weight:600}
+@media(max-width:720px){.iddg{grid-template-columns:1fr 1fr}.iddg>div{border-bottom:1px solid var(--line)}}
+.banner-row{display:flex;gap:28px;align-items:flex-start}
+.banner-main{flex:1;min-width:0}
+.regname{margin:-14px 0 22px;color:var(--mut);font-size:15.5px}
+.portrait{margin:6px 0 0;flex:0 0 190px}
+.portrait img{width:190px;height:190px;object-fit:cover;border-radius:8px;border:1px solid var(--line);display:block}
+.portrait figcaption{font-size:12px;color:var(--mut);margin-top:6px;line-height:1.4}
+@media(max-width:640px){.banner-row{flex-direction:column-reverse}.portrait{flex:none}}
+.banner-notes{margin:14px 0 0;padding:0;list-style:none;color:var(--mut);font-size:13.5px}
+.banner-notes li{margin:2px 0}
+
+/* summary */
+.summary{padding:34px 0 8px}
+h2{font-size:26px;font-weight:800;margin:0 0 16px;letter-spacing:-.01em}
+h2 .when{color:var(--mut);font-weight:500;font-size:17px;margin-left:10px}
+.flags{display:grid;grid-template-columns:1fr 1fr;gap:12px;padding:0;margin:0;list-style:none}
+@media(max-width:720px){.flags{grid-template-columns:1fr}}
+.flags li{background:#fff;border:1px solid var(--line);border-left:4px solid var(--rust);border-radius:6px;padding:14px 16px}
+.flags li b{display:block;margin-bottom:2px}
+.flags li span{color:var(--mut);font-size:14.5px}
+
+/* timeline */
+.timeline{margin:34px 0 6px;border-top:1px solid var(--line);border-bottom:1px solid var(--line);padding:18px 0;display:grid;grid-template-columns:repeat(auto-fill,minmax(210px,1fr));gap:10px 26px}
+.timeline div{font-size:14px;line-height:1.4}
+.timeline b{display:block;font-size:14.5px}
+.timeline span{color:var(--mut)}
+
+.pedigree{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:12px}
+@media(max-width:720px){.pedigree{grid-template-columns:1fr}}
+.pedcol{background:#fff;border:1px solid var(--line);border-radius:6px;padding:14px 16px}
+.pedcol h4{margin:0 0 6px;font-size:14.5px}
+.pedcol p{margin:0;font-size:14.5px;color:#3C3A34;line-height:1.7}
+.pedcol .asof{margin-top:6px}
+
+/* lab tables */
+section.labs{padding:36px 0 10px}
+h3{font-size:19px;font-weight:700;margin:30px 0 10px}
+.tblwrap{overflow-x:auto;background:#fff;border:1px solid var(--line);border-radius:8px}
+table{border-collapse:collapse;width:100%;min-width:680px;font-variant-numeric:tabular-nums}
+thead th{font-size:12.5px;color:var(--mut);font-weight:600;text-align:left;padding:10px 14px;border-bottom:2px solid var(--ink);white-space:nowrap}
+tbody th{font-weight:500;text-align:left;padding:8px 14px;border-bottom:1px solid var(--line)}
+tbody td{padding:8px 14px;border-bottom:1px solid var(--line);white-space:nowrap}
+tbody tr:last-child th,tbody tr:last-child td{border-bottom:0}
+td.res{font-weight:700}
+td.ref,td.prior{color:var(--mut);font-size:14.5px}
+tr.abnrow td.res{color:var(--abn)}
+td.abn{color:var(--abn)!important}
+.hflag{font-size:11px;vertical-align:super;color:var(--abn)}
+td.bar{width:130px;padding-right:4px}
+.rb{position:relative;display:block;width:120px;height:12px}
+.rb::before{content:"";position:absolute;inset:5px 0;background:#F1EEE7;border-radius:2px}
+.rb-band{position:absolute;top:5px;height:2px;background:var(--band);border-top:1px solid #C9C2B2;border-bottom:1px solid #C9C2B2;box-sizing:content-box}
+.rb-dot{position:absolute;top:2px;width:8px;height:8px;border-radius:50%;background:var(--ink);transform:translateX(-4px)}
+.rb-dot.out{background:var(--abn)}
+.labnote{background:#fff;border:1px solid var(--line);border-radius:8px;padding:16px 18px;margin:14px 0;font-size:14.5px;color:#3C3A34}
+.labnote b{color:var(--ink)}
+table.trend th.unit{font-weight:400;color:var(--mut);font-size:12.5px}
+table.trend td{font-size:13.5px;text-align:right;padding:7px 9px}
+table.trend th{padding-left:9px;padding-right:9px}
+table.trend thead th{font-size:12px}
+table.trend thead th{text-align:right}
+table.trend thead th:first-child,table.trend tbody th{text-align:left}
+table.trend td.cur{font-weight:700}
+.asof{color:var(--mut);font-size:13.5px;margin:8px 0 0}
+
+/* clinical history */
+.history{padding:36px 0 10px}
+.yearhead{font-size:13px;color:var(--mut);font-weight:700;letter-spacing:.06em;text-transform:uppercase;margin:28px 0 10px;border-bottom:1px solid var(--line);padding-bottom:6px}
+.visit{background:#fff;border:1px solid var(--line);border-radius:8px;padding:14px 18px;margin:0 0 10px;display:grid;grid-template-columns:150px 1fr;gap:6px 18px}
+@media(max-width:640px){.visit{grid-template-columns:1fr}}
+.visit .vd{font-weight:700;font-size:14.5px}
+.visit .vc{color:var(--mut);font-size:12.5px;line-height:1.4}
+.visit .vt{font-weight:700;margin:0 0 4px}
+.visit ul{margin:0;padding-left:18px;font-size:14.5px;color:#3C3A34}
+.visit li{margin:0 0 4px}
+.visit .meds{margin:6px 0 0;font-size:13px;color:var(--mut)}
+
+/* care */
+.care{padding-top:6px}
+table.wt{min-width:0}
+.wchart{width:100%;height:auto;display:block;background:#fff;border:1px solid var(--line);border-radius:8px;padding:6px}
+.wg{stroke:#ECE8DF;stroke-width:1}
+.wt{font:12px "Archivo",sans-serif;fill:var(--mut)}
+.wl{fill:none;stroke:var(--ink);stroke-width:2;stroke-linejoin:round;stroke-linecap:round}
+.wd{fill:#fff;stroke:var(--rust);stroke-width:2;cursor:default}
+.wd:hover{fill:var(--rust)}
+.wtip{position:absolute;pointer-events:none;background:var(--ink);color:#fff;font-size:12.5px;padding:4px 8px;border-radius:4px;transform:translate(-50%,-130%);white-space:nowrap;display:none}
+.wwrap{position:relative}
+.twocol{display:grid;grid-template-columns:2fr 1fr;gap:16px;align-items:start}
+@media(max-width:720px){.twocol{grid-template-columns:1fr}}
+.prev{margin:10px 0 0;padding-left:18px;font-size:14.5px;color:#3C3A34}
+
+/* film section */
+section.filmdeck{background:var(--film-bg);color:var(--film-ink);margin-top:48px;padding:52px 0 60px}
+.filmdeck h2{color:#fff}
+.filmdeck h3{color:#fff;margin-top:40px}
+.filmdeck .when{color:var(--film-mut)}
+.rad-cols{display:grid;grid-template-columns:1.1fr .9fr;gap:28px;margin:8px 0 26px}
+@media(max-width:820px){.rad-cols{grid-template-columns:1fr}}
+.rad-cols h4{margin:0 0 8px;font-size:15px;color:#fff}
+.rad-cols p,.rad-cols li{font-size:14.8px;line-height:1.6;color:#C7C8CC;margin:0 0 10px}
+.rad-cols ol{margin:0;padding-left:20px}
+.rad-cols li{margin-bottom:8px}
+.rad-cols .panel{border:1px solid var(--film-line);border-radius:8px;padding:18px 20px}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px}
+.film{padding:0;border:1px solid var(--film-line);border-radius:4px;background:#000;cursor:pointer;overflow:hidden;aspect-ratio:1/1}
+.film img{width:100%;height:100%;object-fit:cover;display:block;opacity:.92}
+.film:hover img,.film:focus-visible img{opacity:1}
+.film:focus-visible{outline:2px solid #fff;outline-offset:2px}
+.gridnote{color:var(--film-mut);font-size:13.5px;margin:14px 0 0}
+
+/* lightbox */
+dialog#lb{border:0;padding:0;background:rgba(8,9,11,.97);max-width:100vw;max-height:100vh;width:100vw;height:100vh}
+dialog#lb::backdrop{background:rgba(8,9,11,.97)}
+#lb .stage{display:flex;align-items:center;justify-content:center;height:100vh;position:relative}
+#lb img{max-width:92vw;max-height:92vh;object-fit:contain}
+#lb .ctr{position:absolute;top:16px;left:20px;color:#B9BBC1;font:14px "Archivo",sans-serif}
+#lb button{position:absolute;background:none;border:1px solid #3A3D45;color:#E7E7E4;border-radius:6px;cursor:pointer;font:16px "Archivo",sans-serif;padding:10px 14px}
+#lb button:hover{border-color:#fff}
+#lb .close{top:12px;right:16px}
+#lb .prev{left:14px;top:50%;transform:translateY(-50%)}
+#lb .next{right:14px;top:50%;transform:translateY(-50%)}
+
+footer{padding:34px 0 60px;color:var(--mut);font-size:13.5px;border-top:1px solid var(--line)}
+footer p{margin:0 0 6px}
+@media print{.filmdeck{background:#fff;color:#000}}
+</style>
+</head>
+<body>
+
+<header class="chart">
+  <div class="wrap">
+    <p class="kicker"><a href="../">{{ site.title }}</a> · Patient medical record</p>
+    <div class="banner-row"><div class="banner-main"><h1>{{ pet.name }}</h1>
+    <p class="regname">Registered as {{ pet.registered_name }} (AKC {{ pet.akc }}), whelped {{ whelped_fmt }}</p>
+    <dl class="iddg">
+      <div><dt>Species &amp; breed</dt><dd>{{ pet.species }} — {{ pet.breed }}</dd></div>
+      <div><dt>Sex</dt><dd>{{ pet.sex }}</dd></div>
+      <div><dt>Whelped</dt><dd>{{ whelped_fmt }} ({{ age }} years)</dd></div>
+      <div><dt>Weight</dt><dd>{{ latest_weight.lbs }} lbs ({{ latest_weight_fmt }})</dd></div>
+      <div><dt>Patient ID</dt><dd>{{ pet.patient_id }}</dd></div>
+      <div><dt>Berner-Garde</dt><dd><a href="{{ pet.berner_garde.url }}" target="_blank" rel="noopener">BG#{{ pet.berner_garde.id }}</a></dd></div>
+      <div><dt>Primary clinic</dt><dd><a href="{{ pet.clinic.url }}" target="_blank" rel="noopener">{{ pet.clinic.name }}</a>, {{ pet.clinic.city }}</dd></div>
+    </dl>
+    {% if pet.notes %}
+    <ul class="banner-notes">
+      {% for n in pet.notes %}<li>{{ n }}</li>
+      {% endfor %}
+    </ul>
+    {% endif %}
+    </div>
+    {% if portrait_b64 %}
+    <figure class="portrait" id="portrait"><img src="data:image/jpeg;base64,{{ portrait_b64 }}" alt="{{ pet.portrait.alt }}"><figcaption>{{ pet.portrait.caption_html }}</figcaption></figure>
+    {% endif %}
+    </div>
+  </div>
+</header>
+
+<section class="summary">
+  <div class="wrap">
+    <h2>Current watch items</h2>
+    <ul class="flags">
+      {% for w in watch %}
+      <li><b>{{ w.title }}</b><span>{{ w.text }}</span></li>
+      {% endfor %}
+    </ul>
+
+    <div class="pedigree">
+      <div class="pedcol">
+        <h4>Pedigree</h4>
+        <p>Sire: <a href="{{ pet.pedigree.sire.url }}" target="_blank" rel="noopener">{{ pet.pedigree.sire.name }}</a> ({{ pet.pedigree.sire.years }})<br>
+        Dam: <a href="{{ pet.pedigree.dam.url }}" target="_blank" rel="noopener">{{ pet.pedigree.dam.name }}</a> ({{ pet.pedigree.dam.years }})<br>
+        Litter coefficient of inbreeding: {{ pet.pedigree.litter_coi }}</p>
+      </div>
+      <div class="pedcol">
+        <h4>{{ pet.screening.title }}</h4>
+        <p>{{ pet.screening.lines | join('<br>') }}</p>
+        {% if pet.screening.note %}<p class="asof">{{ pet.screening.note }}</p>{% endif %}
+      </div>
+    </div>
+
+    <div class="timeline">
+      {% for t in timeline %}
+      <div><b>{{ t.date_fmt }}</b><span>{{ t.label }}</span></div>
+      {% endfor %}
+    </div>
+  </div>
+</section>
+
+<section class="labs" id="labs">
+  <div class="wrap">
+    <h2>Laboratory <span class="when">drawn {{ labs.current_date }} · {{ labs.title }}</span></h2>
+
+    {% for sec, heading in [('hematology','Hematology'), ('chemistry','Chemistry'), ('endocrinology','Endocrinology')] %}
+    {% if labs.sections.get(sec) %}
+    <h3>{{ heading }}</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Test</th><th>Result</th><th></th><th>Reference</th>{% for h in labs.prior_heads %}<th>{{ h }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for r in labs.sections[sec] %}
+      <tr{% if r.abn %} class="abnrow"{% endif %}><th scope="row">{{ r.name }}</th><td class="res">{{ r.value }}{% if r.flag %} <b class="hflag">{{ r.flag }}</b>{% endif %}</td><td class="bar">{{ r.bar }}</td><td class="ref">{{ r.ref }}</td>{% for p in r.priors %}<td class="prior{% if p.flag %} abn{% endif %}">{{ p.value }}{% if p.flag %} <b class="hflag">{{ p.flag }}</b>{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    {% for n in labs.notes if n.after == sec %}
+    <div class="labnote"><b>{{ n.title }}:</b> {{ n.text }}</div>
+    {% endfor %}
+    {% endif %}
+    {% endfor %}
+
+    {% if labs.trend_rows %}
+    <h3>Trends across all draws on file</h3>
+    <div class="tblwrap"><table class="trend">
+      <thead><tr><th>Test</th><th class="unit">Reference</th>{% for c in labs.trend_cols %}<th title="{{ c.panel }}">{{ c.date }}</th>{% endfor %}</tr></thead>
+      <tbody>
+      {% for r in labs.trend_rows %}
+      <tr><th scope="row">{{ r.name }}{% if r.unit %} <span class="unit" style="color:var(--mut);font-size:12.5px">{{ r.unit }}</span>{% endif %}</th><td class="ref" style="text-align:left">{{ r.ref }}</td>{% for c in r.cells %}<td class="{% if c.flag %}abn{% endif %}{% if loop.last %} cur{% endif %}">{{ c.value }}{% if c.flag %} <b class="hflag">{{ c.flag }}</b>{% endif %}</td>{% endfor %}</tr>
+      {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="asof">H / L flags are the laboratory's own, against the reference interval in force on each report. Hover a column heading for the panel name.</p>
+    {% endif %}
+  </div>
+</section>
+
+<section class="labs care" id="care">
+  <div class="wrap">
+    <h2>Preventive care &amp; weight</h2>
+
+    <h3>Vaccinations &amp; preventive screening</h3>
+    <div class="tblwrap"><table>
+      <thead><tr><th>Item</th><th>Last done</th><th>Next due</th></tr></thead>
+      <tbody>
+        {% for v in vaccines.current %}
+        <tr><th scope="row">{{ v.item }}{% if v.note %} <span style="color:var(--mut);font-size:12.5px">— {{ v.note }}</span>{% endif %}</th><td>{{ fmt_date(v.last) }}</td><td class="prior">{{ fmt_date(v.due) }}</td></tr>
+        {% endfor %}
+      </tbody>
+    </table></div>
+    <p class="asof">Dates as recorded on {{ vaccines.as_of }}; later visits may supersede these.</p>
+    {% if vaccines.preventives %}
+    <ul class="prev">{% for p in vaccines.preventives %}<li>{{ p }}</li>{% endfor %}</ul>
+    {% endif %}
+
+    <h3>Weight history</h3>
+    <div class="twocol">
+      <div class="wwrap">{{ weight_chart }}<div class="wtip" id="wtip"></div>
+        <p class="asof">Adult weigh-ins from age one ({{ weights | length }} readings on file back to {{ fmt_date(weights[0].date, 'monthyear') }}, puppy growth omitted from the chart). Hover a point for the reading.</p></div>
+      <div class="tblwrap"><table class="wt">
+        <thead><tr><th>Date</th><th>Weight</th></tr></thead>
+        <tbody>
+          {% for w in weights[-8:] | reverse %}
+          <tr><th scope="row">{{ fmt_date(w.date) }}{% if w.note %} <span style="color:var(--mut);font-size:12px">({{ w.note }})</span>{% endif %}</th><td>{{ w.lbs }} lbs</td></tr>
+          {% endfor %}
+        </tbody>
+      </table></div>
+    </div>
+  </div>
+</section>
+
+<section class="history" id="history">
+  <div class="wrap">
+    <h2>Clinical history <span class="when">{{ visits | length }} visits and episodes on file, newest first</span></h2>
+    {% set ns = namespace(year=None) %}
+    {% for v in visits %}
+    {% if v.year != ns.year %}{% set ns.year = v.year %}<div class="yearhead">{{ v.year }}</div>{% endif %}
+    <div class="visit">
+      <div><div class="vd">{{ v.date_fmt }}</div><div class="vc">{{ v.clinic }}</div></div>
+      <div><p class="vt">{{ v.title }}</p>
+        <ul>{% for n in v.notes %}<li>{{ n }}</li>{% endfor %}</ul>
+        {% if v.meds %}<p class="meds">Dispensed: {{ v.meds | join(' · ') }}</p>{% endif %}
+      </div>
+    </div>
+    {% endfor %}
+  </div>
+</section>
+
+<section class="filmdeck" id="imaging">
+  <div class="wrap">
+    <h2>Radiology</h2>
+    {% for s in imaging %}
+    <h3>{{ s.title }} <span class="when">{{ s.subtitle }}</span></h3>
+    <div class="rad-cols">
+      <div class="panel">
+        <h4>History &amp; impression</h4>
+        <p>{{ s.history_html }}</p>
+        {% if s.impression %}<ol>{% for i in s.impression %}<li>{{ i }}</li>{% endfor %}</ol>{% endif %}
+      </div>
+      {% if s.comments %}
+      <div class="panel">
+        <h4>Radiologist's comments</h4>
+        {% for c in s.comments %}<p>{{ c }}</p>{% endfor %}
+      </div>
+      {% endif %}
+    </div>
+    {% if s.films %}
+    <div class="grid">
+      {% for f in s.films %}
+      <button class="film" data-i="{{ f.i }}" aria-label="Open radiograph {{ f.n }} of {{ f.of }}"><img loading="lazy" src="data:image/jpeg;base64,{{ f.b64 }}" alt="{{ f.alt }}"></button>
+      {% endfor %}
+    </div>
+    <p class="gridnote">Click any film to view it full-screen. Arrow keys move between films; Esc closes the viewer.</p>
+    {% endif %}
+    {% endfor %}
+  </div>
+</section>
+
+<footer>
+  <div class="wrap">
+    <p>Compiled from {{ cites | join('; ') }}. Attending: {{ pet.clinic.attending | join(' and ') }}, <a href="{{ pet.clinic.url }}" target="_blank" rel="noopener">{{ pet.clinic.name }}</a>.</p>
+    <p>{{ site.disclaimer }} Page generated {{ built }}.</p>
+  </div>
+</footer>
+
+{% if film_total %}
+<dialog id="lb" aria-label="Radiograph viewer">
+  <div class="stage">
+    <span class="ctr" id="ctr"></span>
+    <img id="lbimg" alt="">
+    <button class="close" id="closeBtn" aria-label="Close viewer">Close ✕</button>
+    <button class="prev" id="prevBtn" aria-label="Previous film">‹</button>
+    <button class="next" id="nextBtn" aria-label="Next film">›</button>
+  </div>
+</dialog>
+{% endif %}
+
+<script>
+(function(){
+  const films=[...document.querySelectorAll('.film')];
+  if(films.length){
+    const srcs=films.map(f=>f.querySelector('img').src);
+    const lb=document.getElementById('lb'),img=document.getElementById('lbimg'),ctr=document.getElementById('ctr');
+    let i=0;
+    function show(n){i=(n+srcs.length)%srcs.length;img.src=srcs[i];
+      img.alt='Radiograph '+(i+1)+' of '+srcs.length;ctr.textContent=(i+1)+' / '+srcs.length;}
+    films.forEach(f=>f.addEventListener('click',()=>{show(+f.dataset.i);lb.showModal();}));
+    document.getElementById('closeBtn').onclick=()=>lb.close();
+    document.getElementById('prevBtn').onclick=()=>show(i-1);
+    document.getElementById('nextBtn').onclick=()=>show(i+1);
+    lb.addEventListener('keydown',e=>{
+      if(e.key==='ArrowRight'){show(i+1);e.preventDefault();}
+      if(e.key==='ArrowLeft'){show(i-1);e.preventDefault();}
+    });
+    lb.addEventListener('click',e=>{if(e.target===lb)lb.close();});
+  }
+  const tip=document.getElementById('wtip'),wrap=document.querySelector('.wwrap');
+  if(tip&&wrap){
+    wrap.querySelectorAll('.wd').forEach(d=>{
+      d.addEventListener('mouseenter',()=>{
+        const r=d.getBoundingClientRect(),w=wrap.getBoundingClientRect();
+        tip.textContent=d.dataset.d+' · '+d.dataset.v+' lbs';
+        tip.style.left=(r.left-w.left+r.width/2)+'px';tip.style.top=(r.top-w.top)+'px';tip.style.display='block';});
+      d.addEventListener('mouseleave',()=>tip.style.display='none');
+    });
+  }
+})();
+</script>
+</body>
+</html>

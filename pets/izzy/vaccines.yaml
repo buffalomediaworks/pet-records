@@ -1,0 +1,44 @@
+# Vaccination & preventive-screening status. `as_of` names the clinic
+# document the dates were taken from; update both when a newer statement
+# arrives. `history` is the full administration log (oldest first) and feeds
+# nothing on the page yet — it is the audit trail for `current`.
+as_of: "clinic statements printed Jun 26, 2026"
+current:
+  - {item: DHPP vaccine (3-year),        last: 2025-02-10, due: 2028-02-10}
+  - {item: Rabies vaccine (3-year),      last: 2025-02-10, due: 2028-02-10}
+  - {item: Lyme vaccine (1-year),        last: 2026-06-23, due: 2027-06-23}
+  - {item: Leptospirosis vaccine (1-year), last: 2026-06-23, due: 2027-06-23}
+  - {item: Kennel cough vaccine (1-year), last: 2026-06-23, due: 2027-06-23}
+  - {item: Heartworm 4Dx Plus test,      last: 2026-06-23, due: 2027-06-23}
+  - {item: Annual physical exam,         last: 2026-06-23, due: 2027-06-23}
+  - {item: 6-month bloodwork reminder,   last: 2026-06-23, due: 2026-12-22}
+  - {item: Fecal by centrifuge,          last: 2025-09-15, due: 2026-09-15, note: "sample requested at the Jun 23, 2026 visit"}
+preventives:
+  - Interceptor Plus (heartworm/intestinal parasites), monthly — on record since 2018, most recently refilled Jan 15, 2026.
+  - Bravecto (flea/tick) by prescription through 2024; Seresto collar and NexGard used earlier.
+history:
+  - {date: 2018-02-02, item: Rabies (1-year); kennel cough intranasal}
+  - {date: 2018-03-01, item: DHPP + lepto booster}
+  - {date: 2018-03-22, item: DHPP + lepto (1-year)}
+  - {date: 2018-06-06, item: Heartworm 4Dx — negative}
+  - {date: 2019-02-06, item: DHPP (3-year)}
+  - {date: 2019-06-24, item: Lyme (2-week booster series start); 4Dx negative}
+  - {date: 2019-07-10, item: Lyme (1-year)}
+  - {date: 2020-02-05, item: Kennel cough (oral)}
+  - {date: 2020-07-21, item: Lyme (1-year); 4Dx negative}
+  - {date: 2020-10-15, item: 4Dx negative (with senior profile)}
+  - {date: 2021-02-03, item: Kennel cough (oral)}
+  - {date: 2021-07-07, item: Lyme (1-year)}
+  - {date: 2021-10-21, item: 4Dx negative; fecal negative}
+  - {date: 2021-11-09, item: 4Dx negative; fecal negative}
+  - {date: 2022-02-04, item: Rabies (3-year); kennel cough (oral)}
+  - {date: 2022-07-13, item: Lyme (1-year)}
+  - {date: 2023-05-12, item: Leptospirosis (1-year); kennel cough (oral)}
+  - {date: 2023-07-07, item: Fecal with Giardia/worm antigens — negative}
+  - {date: 2023-07-12, item: Lyme (1-year)}
+  - {date: 2024-06-21, item: Lyme (restart, booster)}
+  - {date: 2024-07-12, item: Lyme (1-year); 4Dx; annual exam}
+  - {date: 2025-02-10, item: DHPP (3-year); rabies (3-year); annual exam}
+  - {date: 2025-07-15, item: Kennel cough (oral); Lyme; leptospirosis; 4Dx; fecal}
+  - {date: 2025-09-15, item: Fecal by centrifuge}
+  - {date: 2026-06-23, item: Lyme; leptospirosis; kennel cough (oral); 4Dx; annual exam}
