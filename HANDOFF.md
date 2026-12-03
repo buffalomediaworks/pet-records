@@ -65,6 +65,12 @@ Memory file: `/projects/01a08e1f-6e6e-7546-a450-229254e6ecd0/overview.md`
   weights, reminders) — no exam notes for 2025–26 visits. A fresh chart
   export from Nickel City (Nov 2024 → today) would fill that.
 
+- Added 2026-12-03 (batch 5, Nov 25 2026 urinalysis + statement): the report's
+  comparison column shows a **Jul 2 2025 urinalysis** and the weight log shows a
+  **Sep 14 2026 weigh-in (95.4 lbs)** — neither visit record is on file. No urine
+  culture or recheck UA on file for the Nov 2026 episode. Owner reported carprofen
+  was also being given; it is not on the Nov 25 statement, so it is not on the page.
+
 ## Next steps
 
 1. Push `pet-records/` to a public GitHub repo; Settings → Pages → Source:

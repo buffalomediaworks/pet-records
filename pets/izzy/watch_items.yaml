@@ -15,7 +15,9 @@ active:
       SDMA has run at or just above the 0–14 µg/dL reference since 2020: 18 (Oct 2020),
       16 with creatinine 1.8 (Nov 2021, during a UTI), 18 (Feb 2022), 14 (Sep 2022),
       16 (Apr 2025 and Jan 2026), 14 (Jun 2026). Creatinine has otherwise stayed in
-      range. Clinic has repeatedly recommended periodic rechecks with urinalysis.
+      range. Clinic has repeatedly recommended periodic rechecks with urinalysis. Urine specific
+      gravity was 1.012 on Nov 25, 2026 (1.047–1.048 on the two prior samples); the lab
+      flagged it as potentially inappropriate concentration to re-check if persistent.
 
   - title: Cholesterol above range
     text: >-
@@ -46,10 +48,15 @@ active:
       upper-eyelid lesion treated by cryoprobe May 2025. Triple-antibiotic eye ointment
       was dispensed with the Jan 2026 procedure.
 
-  - title: Recurrent urinary tract infections (history)
+  - title: Urinary tract — active episode Nov 2026; recurrent infections
     text: >-
-      E. coli UTI as a puppy (Feb–Apr 2018, two antibiotic courses); bacterial UTIs
-      again Nov 2021, Dec 2022 and Aug 2024, each cleared on Clavamox with a clean
-      recheck. Last urinalysis on file (Oct 17, 2024) was normal.
+      Nov 25, 2026 urinalysis: white cells >50/HPF, red cells >50/HPF, blood 250 Ery/µL,
+      protein 100 mg/dL, pH 8.0, with no bacteria or crystals detected and hyaline casts
+      suspected. The lab lists urinary tract inflammation or infection, calculi, neoplasia
+      and hemorrhage as considerations, with imaging if indicated and a re-check of the
+      proteinuria after resolution. Amoxicillin/clavulanate dispensed; no culture or recheck
+      urinalysis is on file yet. History — E. coli UTI as a puppy (Feb–Apr 2018) and
+      bacterial UTIs in Nov 2021, Dec 2022 and Aug 2024, each cleared on Clavamox with a
+      clean recheck.
 
 retired: []

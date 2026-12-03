@@ -274,3 +274,14 @@
   notes:
     - Lyme, leptospirosis and kennel cough (oral) vaccines; heartworm 4Dx Plus (negative unless called); IDEXX Total Health Plus with Spec cPL (see Laboratory). Fecal sample requested — overdue. Weight 95.9 lbs.
   source: inv-2026-06-23
+
+- date: 2026-11-25
+  clinic: Nickel City Animal Hospital
+  title: Urinalysis — blood and white cells in urine; antibiotic started
+  notes:
+    - "In-house urinalysis (IDEXX SediVue / VetLab UA, free catch, Dr. Pletscher): pale yellow, slightly cloudy; specific gravity 1.012; pH 8.0; protein 100 mg/dL; blood 250 Ery/µL; leukocyte esterase 500 Leu/µL; white cells >50/HPF; red cells >50/HPF; no bacteria (cocci or rods) and no crystals detected; hyaline casts suspected. Analyzer noted plant material in the sample."
+    - "Lab comments: significant pyuria with hematuria and proteinuria — consider upper or lower urinary tract inflammation or infection, urinary calculi, neoplasia and hemorrhage; consider imaging or testing for bleeding disorders if indicated; re-evaluate proteinuria after resolution. Potentially inappropriate urine concentration — consider hydration status and, if persistent, renal disease, endocrinopathies and medications."
+    - Prior urinalyses shown on the report for comparison (Jul 2, 2025 and Oct 17, 2024) were clear, with specific gravity 1.048 and 1.047.
+    - Generic Clavamox (amoxicillin/clavulanate) 250 mg, 40 tablets dispensed. No urine culture or recheck appears on the statement.
+  meds: [Amoxicillin/clavulanate 250 mg]
+  source: idexx-ua-2026-11-25

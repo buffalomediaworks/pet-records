@@ -67,3 +67,11 @@
   file: 2026-06-23_nickel-city-annual-physical.pdf
   received: batch 4
   cite: null
+- id: idexx-ua-2026-11-25
+  file: 2026-11-25_idexx-urinalysis.pdf
+  received: batch 5
+  cite: "an IDEXX in-house urinalysis report and Nickel City statement (Nov 25, 2026)"
+- id: inv-2026-11-25
+  file: 2026-11-25_nickel-city-urinalysis-clavamox.pdf
+  received: batch 5
+  cite: null
